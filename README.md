@@ -129,4 +129,6 @@ For the first test, use a current-limited supply. Record supply voltage, total c
 
 The design files pass the recorded check settings, and the simulation produces a repeated signal. Physical fit, buzzer sound, current consumption, battery life and detection distance remain unverified. Simulation results are separate from hardware measurements.
 
-Member contributions have not been listed because the actual division of work has not been confirmed.
+## Member contributions
+
+Pichawee Rungwiboonthikun and Sirawit Lila worked together on all parts of the project. Both members shared the work and helped each other throughout the project.
