@@ -1,14 +1,22 @@
-# Footprint Check
+# Project Metal Detector: Footprint Details
 
-The hole positions were compared at the same PDF scale. Only a translation was used for alignment. No scale change was used to force a match.
+The PCB outline is 100 x 100 mm. It has 28 through-hole pad locations. The table lists the footprint geometry saved in the PCB file. Pad positions are relative to each footprint origin, in millimetres.
 
-| Check | Result |
-| --- | --- |
-| Original holes | 28 |
-| Matched hole positions | 28 |
-| Maximum measured centre difference | About 0.02 mm |
-| Render resolution | 600 dpi, about 0.042 mm per pixel |
-| Connected copper groups | 9 in both files |
-| Hole-to-hole connection groups | Match for all 28 holes |
+| Part | Local pad positions (mm) | Drill diameter (mm) | Pad size (mm) |
+| --- | --- | --- | --- |
+| R3 | (0, -2.54), (0, 0), (0, 2.54) | 0.8 | 1.8 x 1.8 |
+| C2 | (-2.54, 0), (2.54, 0) | 0.8 | 1.8 x 1.8 |
+| R1 | (-5.08, 0), (5.08, 0) | 0.8 | 1.8 x 1.8 |
+| Q1 | (0, 2.54), (0, 0), (0, -2.54) | 0.8 | 1.8 x 1.8 |
+| R2 | (0, -5.08), (0, 5.08) | 0.8 | 1.8 x 1.8 |
+| Q2 | (0, 2.54), (0, 0), (0, -2.54) | 0.8 | 1.8 x 1.8 |
+| BZ1 | (0, 3.7973), (0, -3.7973) | 0.8 | 1.8 x 1.8 |
+| L1 | (-0.01693, -4.9911), (0.00847, 0), (0.00847, 4.9911) | 0.8 | 1.8 x 1.8 |
+| D1 | (0, 1.27), (0, -1.27) | 0.8 | 1.8 x 1.8 |
+| C1 | (-2.54, 0), (2.54, 0) | 0.8 | 1.8 x 1.8 |
+| RV1 | (-2.54, 0), (2.54, 0) | 0.8 | 1.8 x 1.8 |
+| C3 | (-2.54, 0), (2.54, 0) | 0.8 | 1.8 x 1.8 |
 
-The 0.02 mm result is below the pixel size. It should not be read as a precision measurement of the physical board. Some drill diameters and pad shapes differ from the original. The PCB outline is 100 x 100 mm; the copper pattern keeps its original scale near the centre.
+Q1 and Q2 use pin 1 = collector, pin 2 = base and pin 3 = emitter. J1 in the schematic represents the battery wires and is not a separate PCB footprint.
+
+These are file dimensions. Physical fit with the purchased parts has not been tested. Print the copper PDF at actual size and check the parts before fabrication.

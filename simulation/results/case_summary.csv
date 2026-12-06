@@ -1,6 +1,0 @@
-case,supply_V,half_coil_uH,coupling,reversed_second_half,points,tail_coil_b_vpp_V,tail_mean_supply_mA,repeat_frequency_Hz,interpretation
-nominal,3.7,100,0.98,False,184750,22.414347549221127,31.114272302526476,97990.21112067244,repeated signal in assumed model
-coil_minus_5pct,3.7,95,0.98,False,186465,21.951176778076494,30.73837772808365,101210.54434434624,repeated signal in assumed model
-coil_plus_5pct,3.7,105,0.98,False,182150,23.049295965756365,31.641011393326778,95630.65058877743,repeated signal in assumed model
-supply_4p2,4.2,100,0.98,False,186011,25.479375133394626,36.8594999204285,98361.9947486041,repeated signal in assumed model
-coil_polarity_reversed,3.7,100,0.98,True,100058,1.8918200339612667e-12,107.76797443539637,,no confirmed sustained oscillation in final 0.5 ms

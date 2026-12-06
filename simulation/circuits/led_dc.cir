@@ -1,7 +1,0 @@
-LED branch - assumed red LED model
-Vbat vbat 0 3.7
-R1 vbat led_a 220
-D1 led_a 0 LED_SIMPLE
-.model LED_SIMPLE D(Is=1e-20 N=2 Rs=5)
-.dc Vbat 3.0 4.2 0.02
-.end

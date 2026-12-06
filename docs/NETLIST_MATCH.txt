@@ -1,2 +1,0 @@
-PASS: KiCad schematic parity check found 0 differences after removing the added battery connector and all F.Cu tracks.
-PCB retains the 28 original holes. J1 is an off-board battery-wire representation in the schematic only.
