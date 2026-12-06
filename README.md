@@ -8,6 +8,18 @@ Members:
 
 This project studies a metal detector circuit with two BC547 transistors and a tapped search coil. This repository contains the project design, calculations and simulation results currently available.
 
+## Schematic
+
+![Project Metal Detector schematic](images/Schematic.png)
+
+[Open full-size schematic](images/Schematic.png) | [Schematic PDF](docs/Schematic.pdf) | [KiCad schematic file](hardware/Project_Metal_Detector.kicad_sch)
+
+## PCB layout
+
+![Project Metal Detector PCB layout](images/PCB_Layout.png)
+
+[Open full-size layout](images/PCB_Layout.png) | [PCB layout PDF](docs/PCB_Layout.pdf) | [KiCad PCB file](hardware/Project_Metal_Detector.kicad_pcb)
+
 | Folder | Contents |
 | --- | --- |
 | hardware | KiCad schematic, PCB, required libraries, Gerber and drill files |
