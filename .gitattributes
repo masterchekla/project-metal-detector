@@ -1,0 +1,9 @@
+*.pdf binary
+*.png binary
+*.zip binary
+*.kicad_sch text eol=lf
+*.kicad_pcb text eol=lf
+*.kicad_mod text eol=lf
+*.inc text eol=lf
+*.cir text eol=lf
+*.csv text eol=lf
