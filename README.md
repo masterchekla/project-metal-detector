@@ -42,7 +42,6 @@ The aim is to study how a coil and transistor circuit produce a changing electri
 | Q2, R2, R3 and C2 | Oscillator and feedback network |
 | Q1 and BZ1 | Buzzer driver branch |
 | C1 | 22 pF capacitor across the supply |
-| RV1 | Two-terminal variable resistor across the supply |
 
 The coil has end A, a centre tap and end B. The centre tap connects to the supply. Feedback between the coil halves helps the Q2 circuit produce a repeated signal. Q2 also drives Q1, which controls current through the buzzer branch.
 
@@ -55,7 +54,7 @@ flowchart LR
     D --> B[Buzzer]
 ```
 
-This diagram shows the functional blocks. Use the schematic for the electrical connections. RV1 is fixed at 100 kohm in simulation; its physical wiper/end connection still needs review.
+This diagram shows the functional blocks. Use the schematic for the electrical connections.
 
 ## Components
 
@@ -65,7 +64,6 @@ This diagram shows the functional blocks. Use the schematic for the electrical c
 | R1 | 220 ohm | 1 |
 | R2 | 2.2 kohm | 1 |
 | R3 | 100 ohm | 1 |
-| RV1 | 100 kohm variable resistor | 1 |
 | C1, C2 | 22 pF | 2 |
 | C3 | 4.7 nF | 1 |
 | D1 | LED | 1 |
@@ -84,7 +82,7 @@ Assuming a 2.0 V LED drop, `I_LED = (V_supply - 2.0) / 220`.
 | 3.7 V | 7.73 mA | 13.14 mW |
 | 4.2 V | 10.00 mA | 22.00 mW |
 
-At 100 kohm, RV1 draws about 0.037 mA at 3.7 V. These estimates cover only the LED and RV1 branches. They are not the total board current. Battery life cannot be calculated reliably without the total current and the cell capacity.
+These estimates cover only the LED branch. They are not the total board current. Battery life cannot be calculated reliably without the total current and the cell capacity.
 
 For simulation, each coil half is assumed to be 100 uH with coupling 0.98. The series-aiding estimate is 396 uH. With C3 = 4.7 nF, a simple LC calculation gives about 116.7 kHz. This estimate leaves out transistor behaviour and loading, so it differs from the simulation result.
 
@@ -94,7 +92,6 @@ The simulation was run in the KiCad Simulator using its ngspice engine. It uses 
 
 - Supply: 3.7 V.
 - Each coil half: 100 uH and 0.5 ohm; coupling 0.98.
-- RV1: fixed at 100 kohm.
 - Transient analysis: 0 to 2 ms, maximum step 20 ns.
 - Signal: `v(coil_b)`.
 
@@ -108,7 +105,7 @@ The [full plot](simulation/graphs/KiCad_transient.png) shows the complete 2 ms r
 
 ## PCB and file checks
 
-The board outline is 100 x 100 mm, with the circuit near the centre and 28 through-hole pad locations. J1 represents the battery wires in the schematic; it is not a separate PCB connector.
+The board outline is 100 x 100 mm, with the circuit near the centre and 28 through-hole pad locations. J1 is the existing pair of battery input pads: pad 1 = VBAT positive and pad 2 = ground. Solder the battery wires to these pads.
 
 | Check | Recorded result |
 | --- | --- |
@@ -121,7 +118,7 @@ The [ERC](docs/ERC_report.txt) and [DRC](docs/DRC_report.txt) reports list the c
 
 ## Assembly and remaining tests
 
-Before assembly, print the layout at actual size and check the physical parts against the holes. Check the BC547 pin order and the polarity of the LED, buzzer and supply. Resolve the RV1 connection and buzzer supply requirement before direct battery use.
+Before assembly, print the layout at actual size and check the physical parts against the holes. Check the BC547 pin order and the polarity of the LED, buzzer and supply. Check the buzzer supply requirement before direct battery use.
 
 For the first test, use a current-limited supply. Record supply voltage, total current and the coil signal. A detection test should record the object, material, distance and adjustment setting. No physical test results have been recorded here.
 
@@ -132,3 +129,7 @@ The design files pass the recorded check settings, and the simulation produces a
 ## Member contributions
 
 Pichawee Rungwiboonthikun and Sirawit Lila worked together on all parts of the project. Both members shared the work and helped each other throughout the project.
+
+## Battery connection
+
+J1 is the battery input, not a variable resistor. Use pad 1 for battery positive and pad 2 for battery negative. This PCB uses a fixed 100 ohm R3 and has no trimmer position. The purchased 3296W is not used in this board.

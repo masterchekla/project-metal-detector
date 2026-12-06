@@ -3,7 +3,6 @@
 * Rload replaces the active buzzer. It does not simulate sound.
 Vbat /VBAT 0 PWL(0 0 1u 0 2u 3.7)
 D1 /led_a 0 LED_SIMPLE
-Rvr /VBAT 0 100k
 C1 /VBAT 0 22p
 Q1 buzzer_minus drive 0 NPN_SIMPLE
 Rload /VBAT buzzer_minus 1k

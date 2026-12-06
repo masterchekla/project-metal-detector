@@ -5,12 +5,12 @@
       "Application": "Pcbnew",
       "Version": "10.0.8"
     },
-    "CreationDate": "2026-12-06T21:59:24+07:00"
+    "CreationDate": "2026-12-06T23:41:33+07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "Project_Metal_Detector",
-      "GUID": "42433534-375f-4313-9836-35305f524556",
+      "GUID": "50726f6a-6563-4745-9f4d-6574616c5f44",
       "Revision": "rev?"
     },
     "Size": {
