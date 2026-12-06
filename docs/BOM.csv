@@ -1,0 +1,12 @@
+Reference,Value,Quantity,Note
+Q1 Q2,BC547,2,Check physical pin order
+R1,220 ohm,1,
+R2,2.2 kohm,1,
+R3,100 ohm,1,
+RV1,100 kohm variable resistor,1,Two-terminal connection needs review
+C1 C2,22 pF,2,
+C3,4.7 nF,1,
+D1,LED,1,
+BZ1,Active buzzer,1,Purchased 5 V version; operation from one cell not confirmed
+L1,Tapped coil with 0.30 mm enamelled copper wire,1,Turn count diameter and measured inductance not recorded
+Supply,18650 cell,1,3.7 V nominal; 4.2 V fully charged
