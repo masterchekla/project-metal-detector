@@ -1,0 +1,1 @@
+(fp_lib_table (version 7) (lib (name "MetalDetector18650") (type "KiCad") (uri "${KIPRJMOD}/MetalDetector18650.pretty") (options "") (descr "Footprints matching supplied copper reference")))

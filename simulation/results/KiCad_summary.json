@@ -1,0 +1,13 @@
+{
+  "signal": "v(coil_b)",
+  "samples": 186420,
+  "analysis": ".tran 20n 2m 0 20n",
+  "measurement_interval_s": [
+    0.0015,
+    0.002
+  ],
+  "frequency_Hz": 98002.02552026689,
+  "minimum_V": -7.12287,
+  "maximum_V": 15.29,
+  "source": "KiCad Simulator CSV export"
+}
