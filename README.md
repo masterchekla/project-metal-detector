@@ -11,7 +11,7 @@
 - Pichawee Rungwiboonthikun
 - Sirawit Lila
 
-This project studies a metal detector circuit with two BC547 transistors and a tapped search coil. The repository contains the design files, calculations and simulation results currently available. Assembly and detection performance still need hardware testing.
+This project studies a metal detector circuit with two BC547 transistors and a tapped search coil. The repository contains the design files, calculations and simulation results currently available. **Assembly and hardware testing: Pending.**
 
 **Design requirements:**
 
@@ -30,7 +30,7 @@ The current simulation checks the oscillator. It does not directly model a metal
 
 Disconnect the cell or bench supply before changing wiring, soldering or measuring R3 resistance. Check battery polarity and continuity before applying power.
 
-Use a current-limited supply for the first power-on test. Stop and disconnect power if the supply current rises unexpectedly, the voltage becomes unstable or a component heats up. The selected 5 V buzzer has not yet been verified with one 18650 cell.
+Use a current-limited supply for the first power-on test. Stop and disconnect power if the supply current rises unexpectedly, the voltage becomes unstable or a component heats up. **Buzzer supply test: Pending.** The selected 5 V buzzer still needs testing with one 18650 cell.
 
 ---
 
@@ -43,7 +43,7 @@ Use a current-limited supply for the first power-on test. Stop and disconnect po
 | Fully charged voltage | 4.2 V |
 | Battery input | J1 pad 1 = positive; pad 2 = ground |
 | On-board charging or boost circuit | Not included |
-| Total current and battery life | Hardware measurements pending |
+| Total current and battery life | Pending - hardware measurements |
 
 The cell supplies the oscillator, LED indicator and buzzer branch. There is no separate 5 V rail on this PCB.
 
@@ -73,7 +73,13 @@ Open `hardware/Project_Metal_Detector.kicad_pro` in KiCad 10. The PCB outline is
 
 For simulation, open `simulation/kicad/project_metal_detector.kicad_sch`, then load `project_metal_detector.wbk` in the Simulator. See simulation/README.md for the model settings.
 
-The PCB uses through-hole parts. It has 28 hole positions, 0.8 mm drills and 1.8 mm pads. The main copper routing is on B.Cu. Physical part fit still needs checking. An enclosure plan has not yet been documented.
+The PCB uses through-hole parts. It has 28 hole positions, 0.8 mm drills and 1.8 mm pads. The main copper routing is on B.Cu. **Physical part fit: Pending.**
+
+**PCB fabrication and assembly: Pending.**
+
+**Final copper-transfer print: Pending** - confirm the transfer method and print orientation before use.
+
+**Enclosure plan: Pending.**
 
 ### Circuit operation
 
@@ -122,7 +128,15 @@ J1 is the battery input, not a variable resistor. Use pad 1 for battery positive
 | L1 | Tapped coil with 0.30 mm enamelled copper wire | 1 |
 | Supply | One 18650 cell | 1 |
 
-The [parts list](docs/BOM.csv) is included. The selected buzzer is the 5 V version. Its operation from one 18650 cell has not been confirmed. The coil turn count, diameter and measured inductance also need to be recorded. Wire diameter alone does not determine inductance. A complete confirmed cost is not available.
+The [parts list](docs/BOM.csv) is included. The selected buzzer is the 5 V version.
+
+| Missing information or check | Status |
+| --- | --- |
+| Buzzer operation from one 18650 cell | Pending |
+| Coil turn count, diameter, inductance and resistance | Pending |
+| Confirmed component costs and total BOM cost | Pending |
+
+Wire diameter alone does not determine inductance.
 
 ---
 
@@ -135,7 +149,7 @@ Assuming a 2.0 V LED drop, `I_LED = (V_supply - 2.0) / 220`.
 | 3.7 V | 7.73 mA | 13.14 mW |
 | 4.2 V | 10.00 mA | 22.00 mW |
 
-These estimates cover only the LED branch. They are not the total board current. Battery life cannot be calculated reliably without the total current and the cell capacity.
+These estimates cover only the LED branch. They are not the total board current. **Battery-life calculation: Pending** - measure the total current and confirm the cell capacity first.
 
 For simulation, each coil half is assumed to be 100 uH with coupling 0.98. The series-aiding estimate is 396 uH. With C3 = 4.7 nF, a simple LC calculation gives about 116.7 kHz. This estimate leaves out transistor behaviour and loading, so it differs from the simulation result.
 
@@ -143,7 +157,15 @@ For simulation, each coil half is assumed to be 100 uH with coupling 0.98. The s
 
 ## 7. Construction Photographs
 
-Construction photographs have not yet been added. This section will show the assembled PCB, coil, wiring and complete unit when actual photographs are available. The schematic and PCB images above show the design files.
+**Status: Pending.**
+
+| Photograph | Status |
+| --- | --- |
+| Assembled PCB | Pending |
+| Coil and wiring | Pending |
+| Complete unit | Pending |
+
+Actual construction photographs will be added after assembly. The schematic and PCB images above show the design files.
 
 ---
 
@@ -180,14 +202,16 @@ The [ERC](docs/ERC_report.txt) and [DRC](docs/DRC_report.txt) reports list the c
 
 ### Hardware test plan
 
+**Status: Pending - hardware testing.**
+
 | Test | Procedure and evidence to record | Status |
 | --- | --- | --- |
-| Part fit and pin order | Print at actual size; check all parts, BC547 pins and 3296W terminals against the board | Not tested |
-| Coil | Record turns, diameter, centre tap, inductance and resistance | Measurements pending |
-| Initial power-on | Use current limiting; record supply voltage, total current and component heating | Not tested |
-| Oscillator and R3 | Measure the coil waveform at recorded R3 settings | Not tested |
-| Buzzer | Check sound and operation from the intended cell supply | Not tested |
-| Metal detection | Record object material, size, distance, R3 setting and repeatability | Not tested |
+| Part fit and pin order | Print at actual size; check all parts, BC547 pins and 3296W terminals against the board | Pending |
+| Coil | Record turns, diameter, centre tap, inductance and resistance | Pending |
+| Initial power-on | Use current limiting; record supply voltage, total current and component heating | Pending |
+| Oscillator and R3 | Measure the coil waveform at recorded R3 settings | Pending |
+| Buzzer | Check sound and operation from the intended cell supply | Pending |
+| Metal detection | Record object material, size, distance, R3 setting and repeatability | Pending |
 
 The design files pass the recorded check settings, and the simulation produces a repeated signal. Physical fit, buzzer sound, current consumption, battery life and detection distance remain unverified. Simulation results are separate from hardware measurements.
 
@@ -195,7 +219,7 @@ The design files pass the recorded check settings, and the simulation produces a
 
 ## 9. Fault Log & Diagnostics
 
-No hardware fault log is available yet. The following entry records a design-file correction.
+**Hardware fault log: Pending** - record any faults, corrections and retest results during assembly and testing. The following entry records a completed design-file correction.
 
 | Issue | Evidence | Correction | Check result |
 | --- | --- | --- | --- |
@@ -207,7 +231,7 @@ Physical fit and hardware operation remain unverified.
 
 ## 10. Operating Instructions & Maintenance
 
-### Initial setup and test
+**Hardware-verified operating instructions: Pending.** The steps below are the initial test plan.
 
 1. Disconnect power. Check component polarity, BC547 pin order and the three coil connections.
 2. Check the actual 3296W terminal numbering. Measure about 50 kohm between terminal 1 and joined terminals 2/3 as an initial test setting. This is a model setting; the detection adjustment has not been verified.
@@ -219,7 +243,7 @@ Physical fit and hardware operation remain unverified.
 
 Disconnect the supply before touching or changing the circuit. Inspect solder joints, coil leads and battery wires before the next test. Store the cell so its terminals cannot touch loose metal objects.
 
-Normal operating behaviour will be documented after hardware testing.
+**Final operating behaviour and maintenance checks: Pending** - update after hardware testing.
 
 ---
 
