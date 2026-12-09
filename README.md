@@ -1,22 +1,63 @@
 # Project Metal Detector
 
-Group: Project Metal Detector
+## 1. Project Summary & Requirements
 
-Members:
+**Group:** Project Metal Detector
+
+**Project revision:** 04
+
+**Team members:**
+
 - Pichawee Rungwiboonthikun
 - Sirawit Lila
 
-Revision 04 uses a 3296W 100 kohm trimmer at R3.
+This project studies a metal detector circuit with two BC547 transistors and a tapped search coil. The repository contains the design files, calculations and simulation results currently available. Assembly and detection performance still need hardware testing.
 
-This project studies a metal detector circuit with two BC547 transistors and a tapped search coil. This repository contains the project design, calculations and simulation results currently available.
+**Design requirements:**
 
-## Schematic
+- Use one 18650 cell: 3.7 V nominal and 4.2 V fully charged.
+- Use a tapped coil made with 0.30 mm enamelled copper wire.
+- Use a 3296W 100 kohm trimmer at R3 to adjust the feedback/bias path.
+- Include an LED power indicator and an active buzzer driver.
+- Keep the circuit near the centre of a 100 x 100 mm PCB.
+- Provide editable KiCad files, simulation plots, calculations and ERC/DRC reports.
+
+The current simulation checks the oscillator. It does not directly model a metal object or establish a detection distance.
+
+---
+
+## 2. Safety & Risk Management
+
+Disconnect the cell or bench supply before changing wiring, soldering or measuring R3 resistance. Check battery polarity and continuity before applying power.
+
+Use a current-limited supply for the first power-on test. Stop and disconnect power if the supply current rises unexpectedly, the voltage becomes unstable or a component heats up. The selected 5 V buzzer has not yet been verified with one 18650 cell.
+
+---
+
+## 3. Power Supply Documentation
+
+| Item | Specification or current status |
+| --- | --- |
+| Power source | One 18650 cell |
+| Nominal voltage | 3.7 V |
+| Fully charged voltage | 4.2 V |
+| Battery input | J1 pad 1 = positive; pad 2 = ground |
+| On-board charging or boost circuit | Not included |
+| Total current and battery life | Hardware measurements pending |
+
+The cell supplies the oscillator, LED indicator and buzzer branch. There is no separate 5 V rail on this PCB.
+
+---
+
+## 4. Schematics & PCB Plan
+
+### Schematic
 
 ![Project Metal Detector schematic](images/Schematic.png)
 
 [Open full-size schematic](images/Schematic.png) | [Schematic PDF](docs/Schematic.pdf) | [KiCad schematic file](hardware/Project_Metal_Detector.kicad_sch)
 
-## PCB layout
+### PCB layout
 
 ![Project Metal Detector PCB layout](images/PCB_Layout.png)
 
@@ -32,7 +73,9 @@ Open `hardware/Project_Metal_Detector.kicad_pro` in KiCad 10. The PCB outline is
 
 For simulation, open `simulation/kicad/project_metal_detector.kicad_sch`, then load `project_metal_detector.wbk` in the Simulator. See simulation/README.md for the model settings.
 
-## Aim and circuit operation
+The PCB uses through-hole parts. It has 28 hole positions, 0.8 mm drills and 1.8 mm pads. The main copper routing is on B.Cu. Physical part fit still needs checking. An enclosure plan has not yet been documented.
+
+### Circuit operation
 
 The aim is to study how a coil and transistor circuit produce a changing electrical signal. A metal object near a coil can change its electrical behaviour. The current simulation checks the oscillator model. It does not directly model a metal object or establish a detection distance.
 
@@ -58,7 +101,13 @@ flowchart LR
 
 This diagram shows the functional blocks. Use the schematic for the electrical connections.
 
-## Components
+### R3 and battery connections
+
+J1 is the battery input, not a variable resistor. Use pad 1 for battery positive and pad 2 for battery negative. R3 is a 3296W 100 kohm trimmer used as a rheostat in the feedback/bias path. Terminal 1 connects to coil end A; the wiper (2) is joined to terminal 3 and connects to R2. The trimmer is separate from J1. With power disconnected, measure and set about 50 kohm between terminal 1 and joined terminals 2/3 as a starting point. This is a model test setting, not a verified detection adjustment. Confirm pin numbering on the actual part. The effective end resistance and total tolerance must be measured; the model does not promise zero ohms or an exact 100 kohm range.
+
+---
+
+## 5. Bill of Materials (BOM)
 
 | Reference | Value or part | Quantity |
 | --- | --- | ---: |
@@ -75,7 +124,9 @@ This diagram shows the functional blocks. Use the schematic for the electrical c
 
 The [parts list](docs/BOM.csv) is included. The selected buzzer is the 5 V version. Its operation from one 18650 cell has not been confirmed. The coil turn count, diameter and measured inductance also need to be recorded. Wire diameter alone does not determine inductance. A complete confirmed cost is not available.
 
-## Calculations and power estimate
+---
+
+## 6. Engineering Calculations
 
 Assuming a 2.0 V LED drop, `I_LED = (V_supply - 2.0) / 220`.
 
@@ -88,7 +139,17 @@ These estimates cover only the LED branch. They are not the total board current.
 
 For simulation, each coil half is assumed to be 100 uH with coupling 0.98. The series-aiding estimate is 396 uH. With C3 = 4.7 nF, a simple LC calculation gives about 116.7 kHz. This estimate leaves out transistor behaviour and loading, so it differs from the simulation result.
 
-## Simulation result
+---
+
+## 7. Construction Photographs
+
+Construction photographs have not yet been added. This section will show the assembled PCB, coil, wiring and complete unit when actual photographs are available. The schematic and PCB images above show the design files.
+
+---
+
+## 8. Test Evidence & Measurements
+
+### Simulation evidence
 
 The simulation was run in the KiCad Simulator using its ngspice engine. It uses a generic NPN model, a simple LED model and assumed coil values. A 1 kohm resistor represents the buzzer load; it does not simulate sound.
 
@@ -106,9 +167,7 @@ This image is a direct KiCad export of a zoomed part of the run:
 
 The [full plot](simulation/graphs/KiCad_transient_04.png) shows the complete 2 ms run. Both plots come from the same run. See the [simulation report and calculations](docs/Simulation_Report.pdf) and [model settings](simulation/README.md).
 
-## PCB and file checks
-
-The board outline is 100 x 100 mm, with the circuit near the centre and 28 through-hole pad locations. J1 is the existing pair of battery input pads: pad 1 = VBAT positive and pad 2 = ground. Solder the battery wires to these pads.
+### File checks
 
 | Check | Recorded result |
 | --- | --- |
@@ -119,20 +178,51 @@ The board outline is 100 x 100 mm, with the circuit near the centre and 28 throu
 
 The [ERC](docs/ERC_report.txt) and [DRC](docs/DRC_report.txt) reports list the configured exclusions. The [schematic](docs/Schematic.pdf), [PCB layout](docs/PCB_Layout.pdf) and [footprint dimensions](docs/Footprint_Check.md) are included. Gerber and drill files are in `hardware/fabrication` for design review.
 
-## Assembly and remaining tests
+### Hardware test plan
 
-Before assembly, print the layout at actual size and check the physical parts against the holes. Check the BC547 pin order and the polarity of the LED, buzzer and supply. Check the buzzer supply requirement before direct battery use.
-
-For the first test, use a current-limited supply. Record supply voltage, total current and the coil signal. A detection test should record the object, material, distance and adjustment setting. No physical test results have been recorded here.
-
-## Current result and limitations
+| Test | Procedure and evidence to record | Status |
+| --- | --- | --- |
+| Part fit and pin order | Print at actual size; check all parts, BC547 pins and 3296W terminals against the board | Not tested |
+| Coil | Record turns, diameter, centre tap, inductance and resistance | Measurements pending |
+| Initial power-on | Use current limiting; record supply voltage, total current and component heating | Not tested |
+| Oscillator and R3 | Measure the coil waveform at recorded R3 settings | Not tested |
+| Buzzer | Check sound and operation from the intended cell supply | Not tested |
+| Metal detection | Record object material, size, distance, R3 setting and repeatability | Not tested |
 
 The design files pass the recorded check settings, and the simulation produces a repeated signal. Physical fit, buzzer sound, current consumption, battery life and detection distance remain unverified. Simulation results are separate from hardware measurements.
 
-## Member contributions
+---
+
+## 9. Fault Log & Diagnostics
+
+No hardware fault log is available yet. The following entry records a design-file correction.
+
+| Issue | Evidence | Correction | Check result |
+| --- | --- | --- | --- |
+| R3 part mismatch | The selected part is a 3296W 100 kohm trimmer; the earlier files used a fixed 100 ohm resistor | Updated the schematic, footprint, model and related documents in revision 04; joined R3 terminals 2 and 3 | ERC/DRC and schematic-to-PCB checks report 0 under the recorded settings; nominal simulation rerun at RSET = 50 kohm |
+
+Physical fit and hardware operation remain unverified.
+
+---
+
+## 10. Operating Instructions & Maintenance
+
+### Initial setup and test
+
+1. Disconnect power. Check component polarity, BC547 pin order and the three coil connections.
+2. Check the actual 3296W terminal numbering. Measure about 50 kohm between terminal 1 and joined terminals 2/3 as an initial test setting. This is a model setting; the detection adjustment has not been verified.
+3. Check J1: pad 1 is positive and pad 2 is ground. Check for a short circuit before power-on.
+4. Start with a current-limited supply and record voltage, total current and the coil waveform.
+5. Check the buzzer and test metal objects only after the initial electrical checks. Record each R3 setting and test condition.
+
+### Shutdown and storage
+
+Disconnect the supply before touching or changing the circuit. Inspect solder joints, coil leads and battery wires before the next test. Store the cell so its terminals cannot touch loose metal objects.
+
+Normal operating behaviour will be documented after hardware testing.
+
+---
+
+## 11. Member Contributions
 
 Pichawee Rungwiboonthikun and Sirawit Lila worked together on all parts of the project. Both members shared the work and helped each other throughout the project.
-
-## Battery connection
-
-J1 is the battery input, not a variable resistor. Use pad 1 for battery positive and pad 2 for battery negative. R3 is a 3296W 100 kohm trimmer used as a rheostat in the feedback/bias path. Terminal 1 connects to coil end A; the wiper (2) is joined to terminal 3 and connects to R2. The trimmer is separate from J1. With power disconnected, measure and set about 50 kohm between terminal 1 and joined terminals 2/3 as a starting point. This is a model test setting, not a verified detection adjustment. Confirm pin numbering on the actual part. The effective end resistance and total tolerance must be measured; the model does not promise zero ohms or an exact 100 kohm range.
