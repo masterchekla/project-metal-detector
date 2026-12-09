@@ -3,15 +3,15 @@
     "GenerationSoftware": {
       "Vendor": "KiCad",
       "Application": "Pcbnew",
-      "Version": "10.0.8"
+      "Version": "10.0.6"
     },
-    "CreationDate": "2026-12-06T23:41:33+07:00"
+    "CreationDate": "2026-12-09T21:16:58+07:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
       "Name": "Project_Metal_Detector",
       "GUID": "50726f6a-6563-4745-9f4d-6574616c5f44",
-      "Revision": "rev?"
+      "Revision": "4"
     },
     "Size": {
       "X": 100.15,

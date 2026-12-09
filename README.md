@@ -6,6 +6,8 @@ Members:
 - Pichawee Rungwiboonthikun
 - Sirawit Lila
 
+Revision 04 uses a 3296W 100 kohm trimmer at R3.
+
 This project studies a metal detector circuit with two BC547 transistors and a tapped search coil. This repository contains the project design, calculations and simulation results currently available.
 
 ## Schematic
@@ -63,7 +65,7 @@ This diagram shows the functional blocks. Use the schematic for the electrical c
 | Q1, Q2 | BC547 | 2 |
 | R1 | 220 ohm | 1 |
 | R2 | 2.2 kohm | 1 |
-| R3 | 100 ohm | 1 |
+| R3 | 3296W 100 kohm trimmer | 1 |
 | C1, C2 | 22 pF | 2 |
 | C3 | 4.7 nF | 1 |
 | D1 | LED | 1 |
@@ -91,17 +93,18 @@ For simulation, each coil half is assumed to be 100 uH with coupling 0.98. The s
 The simulation was run in the KiCad Simulator using its ngspice engine. It uses a generic NPN model, a simple LED model and assumed coil values. A 1 kohm resistor represents the buzzer load; it does not simulate sound.
 
 - Supply: 3.7 V.
+- R3: 100 kohm total; RSET = 50 kohm between terminal 1 and joined terminals 2/3 for this run.
 - Each coil half: 100 uH and 0.5 ohm; coupling 0.98.
 - Transient analysis: 0 to 2 ms, maximum step 20 ns.
 - Signal: `v(coil_b)`.
 
-The repeated signal is about **98.00 kHz** in the last 0.5 ms. The model voltage ranges from about -7.12 V to 15.29 V. The basic transistor model does not include every breakdown effect. These peak values are not component ratings.
+The repeated signal is about **118.41 kHz** in the last 0.5 ms. The model voltage ranges from about -4.15 V to 11.49 V. The basic transistor model does not include every breakdown effect. These peak values are not component ratings.
 
 This image is a direct KiCad export of a zoomed part of the run:
 
-![KiCad plot of v(coil_b)](simulation/graphs/KiCad_transient_zoom.png)
+![KiCad plot of v(coil_b)](simulation/graphs/KiCad_transient_zoom_04.png)
 
-The [full plot](simulation/graphs/KiCad_transient.png) shows the complete 2 ms run. Both plots come from the same run. See the [simulation report and calculations](docs/Simulation_Report.pdf) and [model settings](simulation/README.md).
+The [full plot](simulation/graphs/KiCad_transient_04.png) shows the complete 2 ms run. Both plots come from the same run. See the [simulation report and calculations](docs/Simulation_Report.pdf) and [model settings](simulation/README.md).
 
 ## PCB and file checks
 
@@ -132,4 +135,4 @@ Pichawee Rungwiboonthikun and Sirawit Lila worked together on all parts of the p
 
 ## Battery connection
 
-J1 is the battery input, not a variable resistor. Use pad 1 for battery positive and pad 2 for battery negative. This PCB uses a fixed 100 ohm R3 and has no trimmer position. The purchased 3296W is not used in this board.
+J1 is the battery input, not a variable resistor. Use pad 1 for battery positive and pad 2 for battery negative. R3 is a 3296W 100 kohm trimmer used as a rheostat in the feedback/bias path. Terminal 1 connects to coil end A; the wiper (2) is joined to terminal 3 and connects to R2. The trimmer is separate from J1. With power disconnected, measure and set about 50 kohm between terminal 1 and joined terminals 2/3 as a starting point. This is a model test setting, not a verified detection adjustment. Confirm pin numbering on the actual part. The effective end resistance and total tolerance must be measured; the model does not promise zero ohms or an exact 100 kohm range.

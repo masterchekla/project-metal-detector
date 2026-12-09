@@ -4,6 +4,7 @@ Open `kicad/project_metal_detector.kicad_sch` in KiCad 10. Select Inspect > Simu
 
 ## Settings and models
 
+- R3: 3296W 100 kohm used as a rheostat. Pins 2 and 3 are joined. `.param RSET=50k` sets the effective pin 1 to joined pins 2/3 resistance for the nominal run. Change RSET in nominal.inc, reload the circuit and rerun for each setting. Real endpoint resistance and tolerance are not modeled.
 - Supply: 3.7 V, rising from 0 V between 1 and 2 us.
 - Coil: 100 uH per half, 0.5 ohm per half, coupling 0.98. These are assumed values.
 - Transient: 0 to 2 ms, maximum time step 20 ns.
@@ -18,3 +19,5 @@ The two PNG graphs are direct KiCad exports of v(coil_b). One shows the full run
 This simulation study is separate from hardware testing. It does not establish a detection distance.
 
 The battery connects at J1 in the design. There is no variable resistor across the supply in this model.
+
+Revision 04 nominal run: 151,358 samples, 118.41 kHz over 1.5-2.0 ms (median rising 4 V crossings). Two current plots are KiCad_transient_04.png and KiCad_transient_zoom_04.png. Both are direct PNG exports from the same KiCad Simulator run. A separate ngspice batch check tests multiple RSET values and supplies; its results are model estimates and are documented in the report.

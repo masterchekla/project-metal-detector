@@ -1,0 +1,191 @@
+[
+  {
+    "supply_V": 3.0,
+    "RSET_ohm": 100,
+    "samples": 179335,
+    "minimum_V": -5.982584939635805,
+    "maximum_V": 12.670643171365551,
+    "frequency_Hz": 97980.8327543189,
+    "crossings": 49
+  },
+  {
+    "supply_V": 3.0,
+    "RSET_ohm": 1000,
+    "samples": 172776,
+    "minimum_V": -4.458058322230935,
+    "maximum_V": 10.745335318728966,
+    "frequency_Hz": 104486.49448173946,
+    "crossings": 53
+  },
+  {
+    "supply_V": 3.0,
+    "RSET_ohm": 10000,
+    "samples": 159876,
+    "minimum_V": -3.437971989543947,
+    "maximum_V": 9.416470997582124,
+    "frequency_Hz": 116734.27885594493,
+    "crossings": 58
+  },
+  {
+    "supply_V": 3.0,
+    "RSET_ohm": 25000,
+    "samples": 163360,
+    "minimum_V": -3.0218220312711246,
+    "maximum_V": 8.971323639251196,
+    "frequency_Hz": 118256.16587875677,
+    "crossings": 59
+  },
+  {
+    "supply_V": 3.0,
+    "RSET_ohm": 50000,
+    "samples": 154365,
+    "minimum_V": -2.9731679659069914,
+    "maximum_V": 8.927737703215406,
+    "frequency_Hz": 118225.66771875022,
+    "crossings": 59
+  },
+  {
+    "supply_V": 3.0,
+    "RSET_ohm": 75000,
+    "samples": 148059,
+    "minimum_V": -3.006687488739112,
+    "maximum_V": 8.967415072366698,
+    "frequency_Hz": 117934.03299758522,
+    "crossings": 59
+  },
+  {
+    "supply_V": 3.0,
+    "RSET_ohm": 100000,
+    "samples": 147583,
+    "minimum_V": -2.858473239494056,
+    "maximum_V": 8.822987919423044,
+    "frequency_Hz": 117677.39132054482,
+    "crossings": 59
+  },
+  {
+    "supply_V": 3.7,
+    "RSET_ohm": 100,
+    "samples": 184751,
+    "minimum_V": -7.123547978315819,
+    "maximum_V": 15.290412060834608,
+    "frequency_Hz": 97991.63031613208,
+    "crossings": 49
+  },
+  {
+    "supply_V": 3.7,
+    "RSET_ohm": 1000,
+    "samples": 179836,
+    "minimum_V": -5.845044723568444,
+    "maximum_V": 13.602696931499446,
+    "frequency_Hz": 104592.7223796704,
+    "crossings": 52
+  },
+  {
+    "supply_V": 3.7,
+    "RSET_ohm": 10000,
+    "samples": 160823,
+    "minimum_V": -4.740358753420298,
+    "maximum_V": 12.11640371108674,
+    "frequency_Hz": 116762.62960585774,
+    "crossings": 58
+  },
+  {
+    "supply_V": 3.7,
+    "RSET_ohm": 25000,
+    "samples": 161375,
+    "minimum_V": -4.28065740937902,
+    "maximum_V": 11.618132452564238,
+    "frequency_Hz": 118338.48672062458,
+    "crossings": 60
+  },
+  {
+    "supply_V": 3.7,
+    "RSET_ohm": 50000,
+    "samples": 151764,
+    "minimum_V": -4.144876031634861,
+    "maximum_V": 11.484892582781098,
+    "frequency_Hz": 118411.28782231786,
+    "crossings": 59
+  },
+  {
+    "supply_V": 3.7,
+    "RSET_ohm": 75000,
+    "samples": 151298,
+    "minimum_V": -4.268059421385895,
+    "maximum_V": 11.615836549042616,
+    "frequency_Hz": 118080.36102448241,
+    "crossings": 59
+  },
+  {
+    "supply_V": 3.7,
+    "RSET_ohm": 100000,
+    "samples": 150118,
+    "minimum_V": -4.196709296515471,
+    "maximum_V": 11.548726010356901,
+    "frequency_Hz": 117782.16302451694,
+    "crossings": 59
+  },
+  {
+    "supply_V": 4.2,
+    "RSET_ohm": 100,
+    "samples": 186011,
+    "minimum_V": -8.11087583604392,
+    "maximum_V": 17.368499297350706,
+    "frequency_Hz": 98362.77063670165,
+    "crossings": 49
+  },
+  {
+    "supply_V": 4.2,
+    "RSET_ohm": 1000,
+    "samples": 183667,
+    "minimum_V": -6.738464769262821,
+    "maximum_V": 15.541522382035106,
+    "frequency_Hz": 104741.58329827186,
+    "crossings": 52
+  },
+  {
+    "supply_V": 4.2,
+    "RSET_ohm": 10000,
+    "samples": 159764,
+    "minimum_V": -5.620236779149241,
+    "maximum_V": 13.99563132979632,
+    "frequency_Hz": 116778.37742556607,
+    "crossings": 58
+  },
+  {
+    "supply_V": 4.2,
+    "RSET_ohm": 25000,
+    "samples": 160126,
+    "minimum_V": -5.140546068665158,
+    "maximum_V": 13.471226571254853,
+    "frequency_Hz": 118368.3745807234,
+    "crossings": 60
+  },
+  {
+    "supply_V": 4.2,
+    "RSET_ohm": 50000,
+    "samples": 153871,
+    "minimum_V": -4.908746561430542,
+    "maximum_V": 13.238921564279325,
+    "frequency_Hz": 118513.03166243252,
+    "crossings": 59
+  },
+  {
+    "supply_V": 4.2,
+    "RSET_ohm": 75000,
+    "samples": 148463,
+    "minimum_V": -5.100541445401022,
+    "maximum_V": 13.439420063909004,
+    "frequency_Hz": 118159.83232343126,
+    "crossings": 59
+  },
+  {
+    "supply_V": 4.2,
+    "RSET_ohm": 100000,
+    "samples": 151574,
+    "minimum_V": -5.094683591197048,
+    "maximum_V": 13.438087129793228,
+    "frequency_Hz": 117839.45437502436,
+    "crossings": 59
+  }
+]

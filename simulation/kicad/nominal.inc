@@ -7,7 +7,9 @@ C1 /VBAT 0 22p
 Q1 buzzer_minus drive 0 NPN_SIMPLE
 Rload /VBAT buzzer_minus 1k
 Q2 coil_b bias drive NPN_SIMPLE
-R3 coil_a bias_r 100
+.param RSET=50k
+* RSET is the effective pin 1 to joined pins 2+3 resistance.
+R3 coil_a bias_r {RSET}
 R2 bias_r bias 2.2k
 C2 bias coil_a 22p
 C3 coil_b coil_a 4.7n

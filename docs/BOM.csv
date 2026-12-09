@@ -2,7 +2,7 @@ Reference,Value,Quantity,Note
 Q1 Q2,BC547,2,Check physical pin order
 R1,220 ohm,1,
 R2,2.2 kohm,1,
-R3,100 ohm,1,
+R3,3296W 100 kohm trimmer,1,Pins 2 and 3 joined; nominal simulation setting 50 kohm
 C1 C2,22 pF,2,
 C3,4.7 nF,1,
 D1,LED,1,
