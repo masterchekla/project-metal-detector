@@ -19,7 +19,7 @@ This project studies a metal detector circuit with two BC547 transistors and a t
 - Use a tapped coil made with 0.30 mm enamelled copper wire.
 - Use a 3296W 100 kohm trimmer at R3 to adjust the feedback/bias path.
 - Include an LED power indicator and an active buzzer driver.
-- Keep the circuit near the centre of a 100 x 100 mm PCB.
+- Keep the circuit near the centre of the PCB.
 - Provide editable KiCad files, simulation plots, calculations and ERC/DRC reports.
 
 The current simulation checks the oscillator. It does not directly model a metal object or establish a detection distance.
@@ -59,7 +59,11 @@ The cell supplies the oscillator, LED indicator and buzzer branch. There is no s
 
 ### PCB layout
 
-![Project Metal Detector PCB layout](images/PCB_Layout.png)
+![PCB assembly guide - component-side view](images/PCB_Assembly_Guide.png)
+
+This assembly guide is viewed from the side where the parts are fitted. It marks battery, light and buzzer polarity, coil connections, and the Collector / Base / Emitter pads of both BC547 transistors. Looking from the copper side reverses left and right. Use this image for assembly, not as an etching mask.
+
+[Open full-size assembly guide](images/PCB_Assembly_Guide.png)
 
 [Open full-size layout](images/PCB_Layout.png) | [PCB layout PDF](docs/PCB_Layout.pdf) | [KiCad PCB file](hardware/Project_Metal_Detector.kicad_pcb)
 
@@ -69,7 +73,7 @@ The cell supplies the oscillator, LED indicator and buzzer branch. There is no s
 | simulation | KiCad simulation project, models and exported plots |
 | docs | Schematic PDF, PCB layout, ERC, DRC, footprint details and simulation report with calculations |
 
-Open `hardware/Project_Metal_Detector.kicad_pro` in KiCad 10. The PCB outline is 100 x 100 mm.
+Open `hardware/Project_Metal_Detector.kicad_pro` in KiCad 10. The physical board size has been revised; confirm the current outline before fabrication.
 
 For simulation, open `simulation/kicad/project_metal_detector.kicad_sch`, then load `project_metal_detector.wbk` in the Simulator. See simulation/README.md for the model settings.
 
