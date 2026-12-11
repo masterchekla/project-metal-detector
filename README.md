@@ -214,36 +214,7 @@ The [ERC](docs/ERC_report.txt) and [DRC](docs/DRC_report.txt) reports list the c
 
 The board and coil have been assembled. The team reports detection of large objects such as a solder roll, while scissors and a steel ruler were not detected. Distance and repeatability have not yet been measured. The team also reports detection at very close range and detection of a large steel object with wood between it and the coil. The wood thickness, object size and distance were not measured. Whether bare wire touched the target in the contact test has not yet been clarified. The cause of the limited response is not confirmed.
 
-### Remaining hardware measurements
-
-**Status: assembly complete; initial detection tests completed with limited response. Quantitative measurements remain pending.**
-
-| Test | Procedure and evidence to record | Status |
-| --- | --- | --- |
-| Part fit and pin order | Part sizes checked by the team; verify actual transistor pin order | Part fit checked |
-| Coil | 25–middle–25 turns; about 6 cm diameter; 0.31 mm wire. Measure inductance and resistance | Built; electrical values estimated |
-| Initial power-on | Use current limiting; record supply voltage, total current and component heating | Pending |
-| Oscillator and R3 | Measure the coil waveform at recorded R3 settings | Pending |
-| Buzzer | Separate buzzer test completed; record supply and current | Qualitative test completed |
-| Metal detection | Large objects detected; scissors and steel ruler not detected. Record distance and repeatability | Limited response |
-
-The design files pass the recorded check settings, and the simulation produces a repeated signal. Part fit and buzzer operation have been checked qualitatively by the team. Current consumption, battery life and detection distance remain unmeasured. Simulation results are separate from hardware measurements.
-
----
-
-## 9. Fault Log & Diagnostics
-
-The current hardware limitation is detection of large objects only. Scissors and a steel ruler were not detected. The cause remains unconfirmed; coil measurements and controlled tests are the next steps. The available budget limited the present coil size. A larger coil is planned for comparison, followed by circuit readjustment and new distance tests. The following entry records an earlier design-file correction.
-
-| Issue | Evidence | Correction | Check result |
-| --- | --- | --- | --- |
-| R3 part mismatch | The selected part is a 3296W 100 kohm trimmer; the earlier files used a fixed 100 ohm resistor | Updated the schematic, footprint, model and related documents in revision 04; joined R3 terminals 2 and 3 | ERC/DRC and schematic-to-PCB checks report 0 under the recorded settings; nominal simulation rerun at RSET = 50 kohm |
-
-Assembly and part fit are complete. Initial hardware tests show a limited response; further measurements are needed.
-
----
-
-## 10. Operating Instructions & Maintenance
+## 9. Operating Instructions & Maintenance
 
 **Hardware-verified operating instructions: Pending.** The steps below are the initial test plan.
 
@@ -261,6 +232,6 @@ Disconnect the supply before touching or changing the circuit. Inspect solder jo
 
 ---
 
-## 11. Member Contributions
+## 10. Member Contributions
 
 Pichawee Rungwiboonthikun and Sirawit Lila worked together on all parts of the project. Both members shared the work and helped each other throughout the project.
