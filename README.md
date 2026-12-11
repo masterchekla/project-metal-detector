@@ -163,7 +163,7 @@ For the earlier simulation, each coil half was assumed to be 100 uH with couplin
 
 Assembly is complete. These photographs show the actual search coil, circuit enclosure, external battery holder and PVC handle.
 
-![Completed metal detector](images/construction/assembled_device_overview.jpg)
+![Completed metal detector](images/construction/completed_device_no_hand.jpg)
 
 [Full-length view of the completed device](images/construction/assembled_device_portrait.jpg)
 
