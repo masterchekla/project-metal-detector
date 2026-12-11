@@ -11,12 +11,12 @@
 - Pichawee Rungwiboonthikun
 - Sirawit Lila
 
-This project studies a metal detector circuit with two BC547 transistors and a tapped search coil. The repository contains the design files, calculations and simulation results currently available. **Assembly and hardware testing: Pending.**
+This project studies a metal detector circuit with two BC547 transistors and a tapped search coil. The repository contains the design files, calculations and simulation results currently available. **Assembly: complete. Initial hardware tests show a limited response: large objects such as a solder roll were detected; scissors and a steel ruler were not detected.**
 
 **Design requirements:**
 
 - Use one 18650 cell: 3.7 V nominal and 4.2 V fully charged.
-- Use a tapped coil made with 0.30 mm enamelled copper wire.
+- Use a tapped coil made with 0.31 mm enamelled copper wire.
 - Use a 3296W 100 kohm trimmer at R3 to adjust the feedback/bias path.
 - Include an LED power indicator and an active buzzer driver.
 - Keep the circuit near the centre of the PCB.
@@ -30,7 +30,7 @@ The current simulation checks the oscillator. It does not directly model a metal
 
 Disconnect the cell or bench supply before changing wiring, soldering or measuring R3 resistance. Check battery polarity and continuity before applying power.
 
-Use a current-limited supply for the first power-on test. Stop and disconnect power if the supply current rises unexpectedly, the voltage becomes unstable or a component heats up. **Buzzer supply test: Pending.** The selected 5 V buzzer still needs testing with one 18650 cell.
+Use a current-limited supply for the first power-on test. Stop and disconnect power if the supply current rises unexpectedly, the voltage becomes unstable or a component heats up. The team has tested the buzzer separately. Quantitative supply, current and heat measurements remain pending.
 
 ---
 
@@ -77,9 +77,9 @@ Open `hardware/Project_Metal_Detector.kicad_pro` in KiCad 10. The physical board
 
 For simulation, open `simulation/kicad/project_metal_detector.kicad_sch`, then load `project_metal_detector.wbk` in the Simulator. See simulation/README.md for the model settings.
 
-The PCB uses through-hole parts. It has 28 hole positions, 0.8 mm drills and 1.8 mm pads. The main copper routing is on B.Cu. **Physical part fit: Pending.**
+The PCB uses through-hole parts. It has 28 hole positions, 0.8 mm drills and 1.8 mm pads. The main copper routing is on B.Cu. **Physical part fit: checked by the team.**
 
-**PCB fabrication and assembly: Pending.**
+**PCB fabrication and assembly: complete, as reported by the team.**
 
 **Final copper-transfer print: Pending** - confirm the transfer method and print orientation before use.
 
@@ -129,15 +129,15 @@ J1 is the battery input, not a variable resistor. Use pad 1 for battery positive
 | C3 | 4.7 nF | 1 |
 | D1 | LED | 1 |
 | BZ1 | Active buzzer | 1 |
-| L1 | Tapped coil with 0.30 mm enamelled copper wire | 1 |
+| L1 | Tapped coil with 0.31 mm enamelled copper wire | 1 |
 | Supply | One 18650 cell | 1 |
 
 The [parts list](docs/BOM.csv) is included. The selected buzzer is the 5 V version.
 
 | Missing information or check | Status |
 | --- | --- |
-| Buzzer operation from one 18650 cell | Pending |
-| Coil turn count, diameter, inductance and resistance | Pending |
+| Buzzer operation | Separate test completed by the team; measured voltage and current pending |
+| Coil | 25–middle–25 turns, about 6 cm diameter, 0.31 mm wire; inductance and resistance estimated, not measured |
 | Confirmed component costs and total BOM cost | Pending |
 
 Wire diameter alone does not determine inductance.
@@ -155,7 +155,7 @@ Assuming a 2.0 V LED drop, `I_LED = (V_supply - 2.0) / 220`.
 
 These estimates cover only the LED branch. They are not the total board current. **Battery-life calculation: Pending** - measure the total current and confirm the cell capacity first.
 
-For simulation, each coil half is assumed to be 100 uH with coupling 0.98. The series-aiding estimate is 396 uH. With C3 = 4.7 nF, a simple LC calculation gives about 116.7 kHz. This estimate leaves out transistor behaviour and loading, so it differs from the simulation result.
+For the earlier simulation, each coil half was assumed to be 100 uH with coupling 0.98. The series-aiding estimate is 396 uH. With C3 = 4.7 nF, a simple LC calculation gives about 116.7 kHz. This estimate leaves out transistor behaviour and loading, so it differs from the simulation result.
 
 ---
 
@@ -169,13 +169,21 @@ For simulation, each coil half is assumed to be 100 uH with coupling 0.98. The s
 | Coil and wiring | Pending |
 | Complete unit | Pending |
 
-Actual construction photographs will be added after assembly. The schematic and PCB images above show the design files.
+Assembly is complete. Actual construction photographs are still to be added. The schematic and PCB images above show the design files.
 
 ---
 
 ## 8. Test Evidence & Measurements
 
-### Simulation evidence
+### Latest simulation: estimated coil, 10 December 2026
+
+The latest standalone ngspice study uses two estimated 80 microhenry coil sections, 1.1 ohm resistance per section, assumed coupling 0.98, and a 100 kohm adjustment setting. At 3.7 V with a 1 kohm substitute load, the model gives **132.502 kHz** and **9.559 mA mean supply current**. The load is a resistor, not a model of buzzer sound.
+
+![Latest estimated-coil waveform](simulation/estimated_coil_2026-12-10/nominal/estimated_coil_waveform.png)
+
+[Read the explanation, coil calculation, load comparisons and limitations](simulation/estimated_coil_2026-12-10/README.md). The circuit decks, numerical results, run logs and full nominal waveform data are included there. These results do not demonstrate metal detection or predict its distance.
+
+### Earlier simulation evidence
 
 The simulation was run in the KiCad Simulator using its ngspice engine. It uses a generic NPN model, a simple LED model and assumed coil values. A 1 kohm resistor represents the buzzer load; it does not simulate sound.
 
@@ -204,32 +212,36 @@ The [full plot](simulation/graphs/KiCad_transient_04.png) shows the complete 2 m
 
 The [ERC](docs/ERC_report.txt) and [DRC](docs/DRC_report.txt) reports list the configured exclusions. The [schematic](docs/Schematic.pdf), [PCB layout](docs/PCB_Layout.pdf) and [footprint dimensions](docs/Footprint_Check.md) are included. Gerber and drill files are in `hardware/fabrication` for design review.
 
-### Hardware test plan
+### Current hardware observations
 
-**Status: Pending - hardware testing.**
+The board and coil have been assembled. The team reports detection of large objects such as a solder roll, while scissors and a steel ruler were not detected. Distance and repeatability have not yet been measured. The cause of this limitation is not confirmed.
+
+### Remaining hardware measurements
+
+**Status: assembly complete; initial detection tests completed with limited response. Quantitative measurements remain pending.**
 
 | Test | Procedure and evidence to record | Status |
 | --- | --- | --- |
-| Part fit and pin order | Print at actual size; check all parts, BC547 pins and 3296W terminals against the board | Pending |
-| Coil | Record turns, diameter, centre tap, inductance and resistance | Pending |
+| Part fit and pin order | Part sizes checked by the team; verify actual transistor pin order | Part fit checked |
+| Coil | 25–middle–25 turns; about 6 cm diameter; 0.31 mm wire. Measure inductance and resistance | Built; electrical values estimated |
 | Initial power-on | Use current limiting; record supply voltage, total current and component heating | Pending |
 | Oscillator and R3 | Measure the coil waveform at recorded R3 settings | Pending |
-| Buzzer | Check sound and operation from the intended cell supply | Pending |
-| Metal detection | Record object material, size, distance, R3 setting and repeatability | Pending |
+| Buzzer | Separate buzzer test completed; record supply and current | Qualitative test completed |
+| Metal detection | Large objects detected; scissors and steel ruler not detected. Record distance and repeatability | Limited response |
 
-The design files pass the recorded check settings, and the simulation produces a repeated signal. Physical fit, buzzer sound, current consumption, battery life and detection distance remain unverified. Simulation results are separate from hardware measurements.
+The design files pass the recorded check settings, and the simulation produces a repeated signal. Part fit and buzzer operation have been checked qualitatively by the team. Current consumption, battery life and detection distance remain unmeasured. Simulation results are separate from hardware measurements.
 
 ---
 
 ## 9. Fault Log & Diagnostics
 
-**Hardware fault log: Pending** - record any faults, corrections and retest results during assembly and testing. The following entry records a completed design-file correction.
+The current hardware limitation is detection of large objects only. Scissors and a steel ruler were not detected. The cause remains unconfirmed; coil measurements and controlled tests are the next steps. The following entry records an earlier design-file correction.
 
 | Issue | Evidence | Correction | Check result |
 | --- | --- | --- | --- |
 | R3 part mismatch | The selected part is a 3296W 100 kohm trimmer; the earlier files used a fixed 100 ohm resistor | Updated the schematic, footprint, model and related documents in revision 04; joined R3 terminals 2 and 3 | ERC/DRC and schematic-to-PCB checks report 0 under the recorded settings; nominal simulation rerun at RSET = 50 kohm |
 
-Physical fit and hardware operation remain unverified.
+Assembly and part fit are complete. Initial hardware tests show a limited response; further measurements are needed.
 
 ---
 

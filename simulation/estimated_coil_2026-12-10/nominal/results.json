@@ -1,0 +1,13 @@
+[
+  {
+    "R_ohm": 100000,
+    "frequency_Hz": 132502.35261240928,
+    "coil_min_V": -2.128153871400569,
+    "coil_max_V": 9.448040160900833,
+    "supply_mean_mA": 9.55921112003005,
+    "load_voltage_mean_V": 1.5088922942768062,
+    "load_voltage_min_V": -0.009920562616867912,
+    "load_voltage_max_V": 3.6943535607266584,
+    "samples": 395501
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "supply_V": 3.7,
+    "load_ohm": 167,
+    "R_ohm": 100000,
+    "frequency_Hz": 132494.27910195867,
+    "coil_min_V": -2.1057939593479738,
+    "coil_max_V": 9.425910055590533,
+    "supply_mean_mA": 17.131390489868448,
+    "load_voltage_mean_V": 1.5270782352217076,
+    "load_voltage_min_V": -0.0016515770760872073,
+    "load_voltage_max_V": 3.6685118372688996,
+    "samples": 416973,
+    "fraction_above_3V": 0.3919509225884993,
+    "fraction_above_4V": 0.0
+  },
+  {
+    "supply_V": 3.7,
+    "load_ohm": 200,
+    "R_ohm": 100000,
+    "frequency_Hz": 132495.14915556408,
+    "coil_min_V": -2.11016416663808,
+    "coil_max_V": 9.430299430767082,
+    "supply_mean_mA": 15.534426230235304,
+    "load_voltage_mean_V": 1.5034548662516471,
+    "load_voltage_min_V": -0.001979374029744463,
+    "load_voltage_max_V": 3.6721736391587996,
+    "samples": 407743,
+    "fraction_above_3V": 0.3907472613458529,
+    "fraction_above_4V": 0.0
+  },
+  {
+    "supply_V": 5.0,
+    "load_ohm": 167,
+    "R_ohm": 100000,
+    "frequency_Hz": 132714.11627670462,
+    "coil_min_V": -3.373153062472506,
+    "coil_max_V": 13.257903485278309,
+    "supply_mean_mA": 26.72353131985804,
+    "load_voltage_mean_V": 2.0683859602569683,
+    "load_voltage_min_V": -0.002202214489109622,
+    "load_voltage_max_V": 4.968227138918999,
+    "samples": 406609,
+    "fraction_above_3V": 0.41531959982258143,
+    "fraction_above_4V": 0.40192696269281947
+  },
+  {
+    "supply_V": 5.0,
+    "load_ohm": 200,
+    "R_ohm": 100000,
+    "frequency_Hz": 132714.89600155017,
+    "coil_min_V": -3.3766530550113947,
+    "coil_max_V": 13.261346595090322,
+    "supply_mean_mA": 24.824085295533873,
+    "load_voltage_mean_V": 2.0984411221118022,
+    "load_voltage_min_V": -0.002638434331101003,
+    "load_voltage_max_V": 4.9721802996110185,
+    "samples": 408882,
+    "fraction_above_3V": 0.42242350061199513,
+    "fraction_above_4V": 0.4081517747858017
+  }
+]
