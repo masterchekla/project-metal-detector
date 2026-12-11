@@ -161,15 +161,13 @@ For the earlier simulation, each coil half was assumed to be 100 uH with couplin
 
 ## 7. Construction Photographs
 
-**Status: Pending.**
+Assembly is complete. These photographs show the actual search coil, circuit enclosure, external battery holder and PVC handle.
 
-| Photograph | Status |
-| --- | --- |
-| Assembled PCB | Pending |
-| Coil and wiring | Pending |
-| Complete unit | Pending |
+![Completed metal detector](images/construction/assembled_device_overview.jpg)
 
-Assembly is complete. Actual construction photographs are still to be added. The schematic and PCB images above show the design files.
+[Full-length view of the completed device](images/construction/assembled_device_portrait.jpg)
+
+The current coil size was limited by the available budget. A larger coil is a proposed improvement to test, not a verified solution. Changing the coil will require checking its inductance and readjusting the circuit.
 
 ---
 
@@ -214,7 +212,7 @@ The [ERC](docs/ERC_report.txt) and [DRC](docs/DRC_report.txt) reports list the c
 
 ### Current hardware observations
 
-The board and coil have been assembled. The team reports detection of large objects such as a solder roll, while scissors and a steel ruler were not detected. Distance and repeatability have not yet been measured. The cause of this limitation is not confirmed.
+The board and coil have been assembled. The team reports detection of large objects such as a solder roll, while scissors and a steel ruler were not detected. Distance and repeatability have not yet been measured. The team also reports detection at very close range and detection of a large steel object with wood between it and the coil. The wood thickness, object size and distance were not measured. Whether bare wire touched the target in the contact test has not yet been clarified. The cause of the limited response is not confirmed.
 
 ### Remaining hardware measurements
 
@@ -235,7 +233,7 @@ The design files pass the recorded check settings, and the simulation produces a
 
 ## 9. Fault Log & Diagnostics
 
-The current hardware limitation is detection of large objects only. Scissors and a steel ruler were not detected. The cause remains unconfirmed; coil measurements and controlled tests are the next steps. The following entry records an earlier design-file correction.
+The current hardware limitation is detection of large objects only. Scissors and a steel ruler were not detected. The cause remains unconfirmed; coil measurements and controlled tests are the next steps. The available budget limited the present coil size. A larger coil is planned for comparison, followed by circuit readjustment and new distance tests. The following entry records an earlier design-file correction.
 
 | Issue | Evidence | Correction | Check result |
 | --- | --- | --- | --- |

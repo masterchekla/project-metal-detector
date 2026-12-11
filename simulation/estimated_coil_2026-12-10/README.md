@@ -82,3 +82,10 @@ The output is pulsed. A peak near the supply voltage does not mean the buzzer re
 Assembly is complete. The team reports that the device currently detects only large objects, such as a roll of solder. Scissors and a steel ruler were not detected in their tests. This is a qualitative observation; object dimensions, distance, adjustment position and repeatability have not been recorded.
 
 The reason for the limited response is not yet confirmed. Next steps are to measure the coil, record the resistor setting, and repeat the tests with each object at the same distance and orientation. The simulation alone cannot explain or resolve this hardware limitation.
+
+
+## Proposed improvement and budget
+
+The available budget limited the current coil size. The team plans to try a larger coil, readjust the circuit and compare results. This has not been tested yet, so no improvement in detection distance is claimed.
+
+The team also reports a response at very close range and detection of a large steel object with wood between it and the coil. These are qualitative observations; dimensions and distances were not recorded. The nature of physical contact in the close-range test has not been clarified.
